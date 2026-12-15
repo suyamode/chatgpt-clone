@@ -64,11 +64,12 @@ export async function createConversationService(question) {
 const getRecentConversationRows = async (limit = 5) => {
   const normalizedLimit = parseInt(limit, 10);
   const safeLimit =
-    isNaN(normalizedLimit) || normalizedLimit <= 0 ? 20 : normalizedLimit;
+    !Number.isSafeInteger(normalizedLimit) || normalizedLimit <= 0
+      ? 20
+      : normalizedLimit;
 
   const [rows] = await db.execute(
-    "SELECT id, role, content, created_at FROM conversations ORDER BY id DESC LIMIT ?",
-    [safeLimit],
+    `SELECT id, role, content, created_at FROM conversations ORDER BY id DESC LIMIT ${safeLimit}`,
   );
 
   return rows.reverse();
