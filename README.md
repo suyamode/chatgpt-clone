@@ -18,30 +18,31 @@ The frontend defaults to `http://localhost:3000/api`. Set
 | Variable | Required | Description |
 | --- | --- | --- |
 | `DB_HOST` | Yes | MySQL hostname |
+| `DB_PORT` | No | MySQL port; defaults to TiDB's `4000` |
 | `DB_USER` | Yes | MySQL username |
 | `DB_PASSWORD` | Yes | MySQL password |
 | `DB_NAME` | Yes | MySQL database name |
+| `DB_SSL` | No | Set to `true` to enable TLS (required by TiDB Cloud) |
 | `GEMINI_API_KEY` | Yes | Google Gemini API key |
 | `PORT` | No | API port; defaults to `5000` |
 | `GEMINI_MODEL` | No | Gemini model; defaults to `gemini-1.5-flash` |
 
-Never commit `.env` files or put credentials in frontend variables.
+For local MariaDB/MySQL, set `DB_PORT=3306` and `DB_SSL=false`. Never commit
+`.env` files or put database credentials in frontend variables.
 
-## Deploy on Railway
+## Deploy on Vercel
 
-Create a Railway project from this GitHub repository and add a MySQL service.
-Create two app services from the same repository:
+Create two Vercel projects from this repository. Vercel's Hobby plan can host
+the static frontend and the Express API as a function:
 
-1. **API:** set the root directory to `/Server`. The included
-   `Server/railway.json` installs dependencies and starts the Express API.
-   Add `DB_HOST`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` as Railway variables,
-   referencing the MySQL service's `MYSQLHOST`, `MYSQLUSER`, `MYSQLPASSWORD`,
-   and `MYSQLDATABASE` variables. Add `GEMINI_API_KEY` as a secret variable.
-2. **Frontend:** set the root directory to `/frontend`. The included
-   `frontend/railway.json` builds and serves the static app. Set
-   `VITE_API_BASE_URL` to the API's public URL followed by `/api` (for example,
-   `https://your-api-domain.up.railway.app/api`).
+1. **API:** import the repository, set the Root Directory to `Server`, and
+   configure `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`,
+   `DB_SSL=true`, and `GEMINI_API_KEY` in the project's Environment Variables.
+   The Express app is exported from `Server/index.js` for Vercel Functions.
+2. **Frontend:** import the same repository again, set the Root Directory to
+   `frontend`, and set `VITE_API_BASE_URL` to the API project's URL followed by
+   `/api` (for example, `https://your-api.vercel.app/api`).
 
-Run `Server/db/schema.sql` against the Railway MySQL database before using the
-chat history endpoints. Add application credentials only in Railway's
+Create the `conversations` table in TiDB by running `Server/db/schema.sql`
+against your database. Add application credentials only in Vercel's
 environment-variable settings, never in the repository.
