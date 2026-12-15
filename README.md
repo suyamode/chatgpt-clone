@@ -25,7 +25,7 @@ The frontend defaults to `http://localhost:3000/api`. Set
 | `DB_SSL` | No | Set to `true` to enable TLS (required by TiDB Cloud) |
 | `GEMINI_API_KEY` | Yes | Google Gemini API key |
 | `PORT` | No | API port; defaults to `5000` |
-| `GEMINI_MODEL` | No | Gemini model; defaults to `gemini-1.5-flash` |
+| `GEMINI_MODEL` | No | Gemini model; defaults to `gemini-3.5-flash-lite` |
 
 For local MariaDB/MySQL, set `DB_PORT=3306` and `DB_SSL=false`. Never commit
 `.env` files or put database credentials in frontend variables.
