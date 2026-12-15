@@ -1,5 +1,7 @@
 # ChatGPT Clone
 
+[Live Demo](https://chatgpt-clone-eight-rosy.vercel.app)
+
 A React/Vite chat frontend with an Express API, MySQL conversation storage, and
 Google Gemini responses.
 
