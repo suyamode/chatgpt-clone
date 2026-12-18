@@ -1,50 +1,165 @@
-# ChatGPT Clone
+# 🤖 ChatGPT Clone
 
-[Live Demo](https://chatgpt-clone-eight-rosy.vercel.app)
+A full-stack AI chat application featuring a **React + Vite** frontend, an **Express.js** backend, **MySQL/TiDB** conversation storage, and intelligent responses powered by **Google Gemini**.
 
-A React/Vite chat frontend with an Express API, MySQL conversation storage, and
-Google Gemini responses.
+<p align="center">
+  <a href="https://chatgpt-clone-eight-rosy.vercel.app">
+    <img src="https://img.shields.io/badge/🚀_Live_Demo-Try_It_Now-10A37F?style=for-the-badge" alt="Live Demo"/>
+  </a>
+</p>
 
-## Run locally
+<p align="center">
+  <a href="https://chatgpt-clone-eight-rosy.vercel.app">🌐 Open the Live Application</a>
+  ·
+  <a href="https://github.com/suyamode/chatgpt-clone">💻 View Source Code</a>
+</p>
 
-1. Install the frontend and server dependencies with `npm ci` in each folder.
-2. Set the server environment variables listed below.
-3. Start the API with `npm run dev` from `Server`.
-4. Start the frontend with `npm run dev` from `frontend`.
+---
 
-The frontend defaults to `http://localhost:3000/api`. Set
-`VITE_API_BASE_URL` in the frontend environment when using another API URL.
+## ✨ Overview
 
-### Server environment
+This project recreates an AI-powered conversational experience with a modern React interface and a backend that handles API communication, AI-generated responses, and persistent conversation storage.
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React | Frontend user interface |
+| Vite | Frontend development and build tooling |
+| Express.js | Backend API |
+| MySQL / TiDB Cloud | Conversation storage |
+| Google Gemini | AI-generated responses |
+| Axios | HTTP communication |
+
+## 🚀 Run Locally
+
+### Prerequisites
+
+- Node.js and npm
+- MySQL or TiDB Cloud database
+- Google Gemini API key
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/suyamode/chatgpt-clone.git
+cd chatgpt-clone
+```
+
+### 2. Install dependencies
+
+Install dependencies separately in both application folders:
+
+```bash
+cd Server
+npm ci
+
+cd ../frontend
+npm ci
+```
+
+### 3. Configure environment variables
+
+Configure the server environment variables in a `.env` file inside `Server`.
+
+### Server environment variables
 
 | Variable | Required | Description |
-| --- | --- | --- |
-| `DB_HOST` | Yes | MySQL hostname |
-| `DB_PORT` | No | MySQL port; defaults to TiDB's `4000` |
-| `DB_USER` | Yes | MySQL username |
-| `DB_PASSWORD` | Yes | MySQL password |
-| `DB_NAME` | Yes | MySQL database name |
-| `DB_SSL` | No | Set to `true` to enable TLS (required by TiDB Cloud) |
+|---|---|---|
+| `DB_HOST` | Yes | MySQL database hostname |
+| `DB_PORT` | No | Database port; defaults to TiDB's `4000` |
+| `DB_USER` | Yes | Database username |
+| `DB_PASSWORD` | Yes | Database password |
+| `DB_NAME` | Yes | Database name |
+| `DB_SSL` | No | Set to `true` to enable TLS |
 | `GEMINI_API_KEY` | Yes | Google Gemini API key |
 | `PORT` | No | API port; defaults to `5000` |
 | `GEMINI_MODEL` | No | Gemini model; defaults to `gemini-3.5-flash-lite` |
 
-For local MariaDB/MySQL, set `DB_PORT=3306` and `DB_SSL=false`. Never commit
-`.env` files or put database credentials in frontend variables.
+For local MariaDB/MySQL installations, use:
 
-## Deploy on Vercel
+```env
+DB_PORT=3306
+DB_SSL=false
+```
 
-Create two Vercel projects from this repository. Vercel's Hobby plan can host
-the static frontend and the Express API as a function:
+### 4. Configure the frontend
 
-1. **API:** import the repository, set the Root Directory to `Server`, and
-   configure `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`,
-   `DB_SSL=true`, and `GEMINI_API_KEY` in the project's Environment Variables.
-   The Express app is exported from `Server/index.js` for Vercel Functions.
-2. **Frontend:** import the same repository again, set the Root Directory to
-   `frontend`, and set `VITE_API_BASE_URL` to the API project's URL followed by
-   `/api` (for example, `https://your-api.vercel.app/api`).
+The frontend defaults to:
 
-Create the `conversations` table in TiDB by running `Server/db/schema.sql`
-against your database. Add application credentials only in Vercel's
-environment-variable settings, never in the repository.
+```env
+VITE_API_BASE_URL=http://localhost:3000/api
+```
+
+If your API runs at another address, configure `VITE_API_BASE_URL` in the frontend environment.
+
+### 5. Start the application
+
+Open two terminals.
+
+**Terminal 1 — Backend**
+
+```bash
+cd Server
+npm run dev
+```
+
+**Terminal 2 — Frontend**
+
+```bash
+cd frontend
+npm run dev
+```
+
+The frontend and backend will now run independently.
+
+## ☁️ Deployment with Vercel
+
+The application uses two separate Vercel projects connected to the same GitHub repository.
+
+### 1. Deploy the backend API
+
+- Import the repository into Vercel.
+- Set the Root Directory to `Server`.
+- Configure the required database and Gemini environment variables.
+- Set `DB_SSL=true` when using TiDB Cloud.
+- The Express application is exported from `Server/index.js` for Vercel Functions.
+
+### 2. Deploy the frontend
+
+- Import the same repository as another Vercel project.
+- Set the Root Directory to `frontend`.
+- Configure `VITE_API_BASE_URL` using your deployed API URL followed by `/api`.
+
+Example:
+
+```env
+VITE_API_BASE_URL=https://your-api.vercel.app/api
+```
+
+### 3. Set up the database
+
+Run the SQL schema against your TiDB database:
+
+```text
+Server/db/schema.sql
+```
+
+This creates the required `conversations` table.
+
+## 🔐 Security Notes
+
+- Never commit `.env` files or database credentials.
+- Keep database credentials exclusively in server-side environment variables.
+- Never expose database passwords or private API credentials through frontend variables.
+- Remember that Vite variables prefixed with `VITE_` are exposed to the browser.
+
+## ⚖️ Disclaimer
+
+This is an independent educational and portfolio project. It is not affiliated with or endorsed by OpenAI.
+
+---
+
+<p align="center">
+  Built with ❤️ using React, Express, MySQL, and Google Gemini.
+</p>
